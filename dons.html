@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Faire un Don & Parrainage | Terre d'Espoir</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Source+Serif+4:opsz,wght@8..60,400;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(221, 192, 186, 0.3);
+        }
+
+        .donation-radio:checked+label {
+            background-color: #9f402d;
+            color: white;
+            border-color: #9f402d;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #9f402d;
+            color: #9f402d;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "primary": "#9f402d",
+                        "surface-container": "#f5ece7",
+                        "inverse-on-surface": "#f8efea",
+                        "on-surface-variant": "#56423e",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary-fixed-variant": "#802918",
+                        "on-tertiary-container": "#2d2b29",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ffb4a5",
+                        "background": "#fff8f5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#5a0d02",
+                        "outline-variant": "#ddc0ba",
+                        "surface-container-low": "#fbf2ed",
+                        "secondary-fixed-dim": "#78dc77",
+                        "secondary-container": "#91f78e",
+                        "primary-container": "#e2725b",
+                        "surface": "#fff8f5",
+                        "outline": "#89726d",
+                        "tertiary-fixed": "#e6e2de",
+                        "surface-container-high": "#efe6e2",
+                        "surface-dim": "#e1d8d4",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#3e0500",
+                        "on-secondary-container": "#00731e",
+                        "on-tertiary-fixed-variant": "#484644",
+                        "tertiary-container": "#95928f",
+                        "secondary": "#006e1c",
+                        "surface-bright": "#fff8f5",
+                        "surface-tint": "#9f402d",
+                        "inverse-primary": "#ffb4a5",
+                        "secondary-fixed": "#94f990",
+                        "surface-container-highest": "#e9e1dc",
+                        "inverse-surface": "#34302c",
+                        "surface-variant": "#e9e1dc",
+                        "tertiary": "#605e5b",
+                        "on-background": "#1e1b18",
+                        "primary-fixed": "#ffdad3",
+                        "tertiary-fixed-dim": "#cac6c2",
+                        "on-secondary-fixed": "#002204",
+                        "on-tertiary-fixed": "#1d1b19",
+                        "on-surface": "#1e1b18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-desktop": "40px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Montserrat"],
+                        "label-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-md": ["Montserrat"],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "body-md": ["\"Source Serif 4\""],
+                        "display-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md">
+    <!-- TopAppBar -->
+    <header class="sticky top-0 w-full z-50 shadow-sm bg-background/95 backdrop-blur-md">
+        <nav
+            class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit max-w-container-max mx-auto transition-all duration-300 ease-in-out mx-auto h-14 md:h-20">
+            <a href="index.html" class="flex items-center gap-4">
+
+                <span class="font-headline-md text-headline-md font-bold text-primary">Terre d'Espoir</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-lg text-label-lg"
+                    href="index.html">Accueil</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-lg text-label-lg"
+                    href="projet.html">Nos Projects</a>
+                <a class="text-primary font-bold border-b-2 border-primary py-1 font-label-lg text-label-lg"
+                    href="dons.html">Faire un don & Parrainage</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-label-lg text-label-lg"
+                    href="apropos.html">A propos & Contact</a>
+            </div>
+            <button
+                class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-lg text-label-lg hover:bg-primary-container transition-all shadow-sm">Faire
+                un don</button>
+        </nav>
+    </header>
+    <main class="relative overflow-hidden">
+        <!-- Hero Background Ornament -->
+        <div
+            class="absolute top-0 right-0 w-1/2 h-[600px] bg-surface-container opacity-40 rounded-bl-[200px] -z-10 pointer-events-none">
+        </div>
+        <!-- Section: Hero & Intro -->
+        <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg mt-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+                <div class="space-y-stack-md">
+                    <span class="text-primary font-label-lg text-label-lg uppercase tracking-widest">Soutenez notre
+                        mission</span>
+                    <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">Chaque geste cultive un
+                        <span class="text-secondary italic">avenir</span>.
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Votre générosité est le moteur
+                        du changement au Bénin. Que ce soit pour un repas, une année scolaire ou le suivi d'un enfant,
+                        votre impact est immédiat et durable.</p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <div
+                            class="flex items-center gap-2 px-4 py-2 bg-secondary-container/20 text-on-secondary-container rounded-full">
+                            <span class="material-symbols-outlined text-secondary"
+                                style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                            <span class="font-label-md text-label-md">Paiement 100% Sécurisé</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 px-4 py-2 bg-primary-container/10 text-on-primary-container rounded-full">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-variation-settings: 'FILL' 1;">history</span>
+                            <span class="font-label-md text-label-md">Transparence Totale</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="aspect-[4/5] rounded-[40px] overflow-hidden shadow-xl">
+                        <img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                            data-alt="A warm, high-resolution portrait of a smiling young Beninese boy in a bright school classroom, surrounded by colorful educational posters. The lighting is soft and natural, emphasizing a sense of hope and joy. The image uses a warm color palette with terracotta and green accents, perfectly aligning with the Terre d'Espoir NGO brand identity. The background is slightly blurred to focus on the child's authentic expression."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdcDoN6d8w65kcKWY2b4kC4cmIbvKF87lwZSSEo0FpsEUx2zSOZ1Xs_ZUOb_WivVxhAGU-9e2cdk21P6clbKyvNojbyM4q0akinxnL5Dp1GfH9OIu1i9N-XUVAUDFg3Kizsm1H3MMgF_aUnAvGaRHkDTYHeodVJgaL5-wZsqIJg08Zswd4iM5fZGraJlTxNcicWhoAP4984_E16YWi7-M_rx8hCGCuhUNAaqb3hx2MmA6inIeQ7_NP-pBwNRhUVYTnSDotcVRY1xGR" />
+                    </div>
+                    <div
+                        class="absolute -bottom-8 -left-8 glass-card p-6 rounded-2xl shadow-lg max-w-xs border border-outline-variant">
+                        <div class="flex gap-1 mb-2 text-secondary">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-body-md text-body-md italic text-on-surface-variant">"Voir l'évolution de Koffi
+                            grâce à mon parrainage est ma plus grande fierté. Une transparence exemplaire."</p>
+                        <div class="mt-4 font-label-lg text-label-lg font-bold text-primary">— Marc D., Donateur depuis
+                            2021</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section: Donation Form -->
+        <section class="bg-surface-container-low py-24 mt-24">
+            <div class="max-w-[900px] mx-auto px-margin-mobile">
+                <div class="text-center mb-12">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Faire une différence aujourd'hui
+                    </h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Sélectionnez votre mode de contribution
+                        et le montant de votre choix.</p>
+                </div>
+                <!-- Donation Card -->
+                <div class="bg-white rounded-[32px] shadow-2xl overflow-hidden">
+                    <!-- Tab Switcher -->
+                    <div class="flex border-b border-outline-variant">
+                        <button
+                            class="flex-1 py-6 font-label-lg text-label-lg tab-active transition-all flex items-center justify-center gap-2"
+                            id="tab-once" onclick="switchMode('once')">
+                            <span class="material-symbols-outlined">volunteer_activism</span>
+                            Don Ponctuel
+                        </button>
+                        <button
+                            class="flex-1 py-6 font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container transition-all flex items-center justify-center gap-2"
+                            id="tab-monthly" onclick="switchMode('monthly')">
+                            <span class="material-symbols-outlined">favorite</span>
+                            Parrainage Mensuel
+                        </button>
+                    </div>
+                    <div class="p-8 md:p-12">
+                        <form class="space-y-8" id="donation-form">
+                            <!-- Amount Selection -->
+                            <div class="space-y-4">
+                                <label class="font-label-lg text-label-lg text-on-surface-variant block">Choisissez un
+                                    montant (FCFA)</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <input checked="" class="hidden donation-radio" id="amt-5k" name="amount"
+                                        type="radio" value="5000" />
+                                    <label
+                                        class="flex items-center justify-center py-4 border-2 border-outline-variant rounded-xl cursor-pointer font-bold text-headline-md hover:border-primary transition-all"
+                                        for="amt-5k">5.000</label>
+                                    <input class="hidden donation-radio" id="amt-10k" name="amount" type="radio"
+                                        value="10000" />
+                                    <label
+                                        class="flex items-center justify-center py-4 border-2 border-outline-variant rounded-xl cursor-pointer font-bold text-headline-md hover:border-primary transition-all"
+                                        for="amt-10k">10.000</label>
+                                    <input class="hidden donation-radio" id="amt-25k" name="amount" type="radio"
+                                        value="25000" />
+                                    <label
+                                        class="flex items-center justify-center py-4 border-2 border-outline-variant rounded-xl cursor-pointer font-bold text-headline-md hover:border-primary transition-all"
+                                        for="amt-25k">25.000</label>
+                                    <input class="hidden donation-radio" id="amt-custom" name="amount" type="radio"
+                                        value="custom" />
+                                    <label
+                                        class="flex items-center justify-center py-4 border-2 border-outline-variant rounded-xl cursor-pointer font-bold text-headline-md hover:border-primary transition-all"
+                                        for="amt-custom">Autre</label>
+                                </div>
+                                <div class="hidden mt-4" id="custom-amount-wrapper">
+                                    <input
+                                        class="w-full border-b-2 border-outline-variant focus:border-primary bg-transparent py-3 px-4 font-body-lg focus:ring-0 transition-all outline-none"
+                                        placeholder="Entrez le montant en FCFA" type="number" />
+                                </div>
+                            </div>
+                            <!-- Personal Info Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="font-label-lg text-label-lg text-on-surface-variant">Nom
+                                        complet</label>
+                                    <input
+                                        class="w-full bg-surface-container rounded-xl border-none focus:ring-2 focus:ring-secondary py-4 px-6 font-body-md"
+                                        placeholder="Jean Dupont" type="text" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="font-label-lg text-label-lg text-on-surface-variant">Adresse
+                                        Email</label>
+                                    <input
+                                        class="w-full bg-surface-container rounded-xl border-none focus:ring-2 focus:ring-secondary py-4 px-6 font-body-md"
+                                        placeholder="jean@exemple.com" type="email" />
+                                </div>
+                            </div>
+                            <!-- Payment Methods -->
+                            <div class="space-y-4 pt-4">
+                                <label class="font-label-lg text-label-lg text-on-surface-variant block">Moyen de
+                                    paiement sécurisé</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div
+                                        class="border border-outline-variant rounded-2xl p-4 flex flex-col items-center gap-3 hover:border-primary cursor-pointer transition-all bg-white shadow-sm">
+                                        <div
+                                            class="h-10 w-16 bg-surface-container rounded flex items-center justify-center overflow-hidden">
+                                            <span class="font-bold text-primary">MTN</span>
+                                        </div>
+                                        <span class="font-label-md text-label-md text-center">Mobile Money</span>
+                                    </div>
+                                    <div
+                                        class="border border-outline-variant rounded-2xl p-4 flex flex-col items-center gap-3 hover:border-primary cursor-pointer transition-all bg-white shadow-sm">
+                                        <div
+                                            class="h-10 w-16 bg-surface-container rounded flex items-center justify-center overflow-hidden">
+                                            <span class="font-bold text-[#006432]">Moov</span>
+                                        </div>
+                                        <span class="font-label-md text-label-md text-center">Moov Money</span>
+                                    </div>
+                                    <div
+                                        class="border border-outline-variant rounded-2xl p-4 flex flex-col items-center gap-3 hover:border-primary cursor-pointer transition-all bg-white shadow-sm">
+                                        <div
+                                            class="h-10 w-16 bg-surface-container rounded flex items-center justify-center overflow-hidden">
+                                            <span
+                                                class="material-symbols-outlined text-on-surface-variant">credit_card</span>
+                                        </div>
+                                        <span class="font-label-md text-label-md text-center">Carte Bancaire</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- CTA -->
+                            <button
+                                class="w-full bg-secondary text-on-secondary py-6 rounded-full font-headline-md text-headline-md shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition-all"
+                                type="submit">
+                                <span id="cta-text">Faire un Don de 5.000 FCFA</span>
+                            </button>
+                            <div
+                                class="flex justify-center items-center gap-6 opacity-60 grayscale hover:grayscale-0 transition-all">
+                                <span class="material-symbols-outlined text-4xl">security</span>
+                                <span class="material-symbols-outlined text-4xl">lock</span>
+                                <span class="material-symbols-outlined text-4xl">verified</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section: Why Sponsor? -->
+        <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-24">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+                <div class="text-center space-y-4">
+                    <div
+                        class="w-16 h-16 bg-primary-container/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="material-symbols-outlined text-primary text-3xl"
+                            style="font-variation-settings: 'FILL' 1;">school</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Éducation</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Fourniture de kits scolaires, uniformes
+                        et paiement des frais de scolarité pour l'année entière.</p>
+                </div>
+                <div class="text-center space-y-4">
+                    <div
+                        class="w-16 h-16 bg-secondary-container/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="material-symbols-outlined text-secondary text-3xl"
+                            style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Santé</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Accès aux soins médicaux, vaccinations
+                        et suivi nutritionnel pour chaque enfant parrainé.</p>
+                </div>
+                <div class="text-center space-y-4">
+                    <div
+                        class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="material-symbols-outlined text-on-surface-variant text-3xl"
+                            style="font-variation-settings: 'FILL' 1;">home</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Épanouissement</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Soutien psychologique et activités
+                        d'éveil au sein de nos centres communautaires.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-inverse-surface text-inverse-on-surface">
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto opacity-90 hover:opacity-100 transition-all">
+            <div class="space-y-stack-md">
+                <span class="font-headline-md text-headline-md text-primary-fixed block">Terre d'Espoir</span>
+                <p class="font-body-md text-body-md text-inverse-on-surface/80">
+                    © 2024 Terre d'Espoir. Empowering the children of Benin.
+                    Reconnu d'utilité publique, vos dons sont déductibles de vos impôts selon la législation en vigueur.
+                </p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-label-lg text-label-lg mb-2 text-primary-fixed uppercase tracking-widest">Ressources
+                </h4>
+                <a class="text-inverse-on-surface/80 hover:text-secondary-fixed hover:underline transition-all font-body-md text-body-md"
+                    href="./index.html">Accueil</a>
+                <a class="text-secondary-fixed font-semibold font-body-md text-body-md" href="./projet.html">Nos
+                    Projets</a>
+                <a class="text-inverse-on-surface/80 hover:text-secondary-fixed hover:underline transition-all font-body-md text-body-md"
+                    href="./dons.html">Faire un don & Parrainage</a>
+
+                <a class="text-inverse-on-surface/80 hover:text-secondary-fixed hover:underline transition-all font-body-md text-body-md"
+                    href="./dons.html">A propos & Contact</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-label-lg text-label-lg mb-2 text-primary-fixed uppercase tracking-widest">Contact</h4>
+
+                <a class="text-inverse-on-surface/80 hover:text-secondary-fixed hover:underline transition-all font-body-md text-body-md"
+                    href="#">Privacy Policy</a>
+                <div class="flex gap-4 mt-4">
+                    <div
+                        class="w-10 h-10 rounded-full border border-inverse-on-surface/20 flex items-center justify-center hover:bg-primary-fixed hover:text-on-primary-fixed transition-all cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">public</span>
+                    </div>
+                    <div
+                        class="w-10 h-10 rounded-full border border-inverse-on-surface/20 flex items-center justify-center hover:bg-primary-fixed hover:text-on-primary-fixed transition-all cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">mail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <nav
+        class="md:hidden fixed bottom-0 left-0 w-full bg-background/95 backdrop-blur-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)] z-50">
+        <div class="flex justify-around items-center py-stack-sm px-margin-mobile">
+            <a href="index.html" class="flex flex-col items-center text-on-surface-variant">
+
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current" data-icon>
+                    <path
+                        d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z" />
+                </svg>
+
+                <span class="text-[10px] font-label-md">Accueil</span>
+            </a>
+            <a href="projet.html" class="flex flex-col items-center text-primary font-bold">
+
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current font-variation-settings: 'FILL' 1;" data-icon="volunteer_activism">
+                    <path
+                        d="M640-440 474-602q-31-30-52.5-66.5T400-748q0-55 38.5-93.5T532-880q32 0 60 13.5t48 36.5q20-23 48-36.5t60-13.5q55 0 93.5 38.5T880-748q0 43-21 79.5T807-602L640-440Zm0-112 109-107q19-19 35-40.5t16-48.5q0-22-15-37t-37-15q-14 0-26.5 5.5T700-778l-60 72-60-72q-9-11-21.5-16.5T532-800q-22 0-37 15t-15 37q0 27 16 48.5t35 40.5l109 107ZM280-220l278 76 238-74q-5-9-14.5-15.5T760-240H558q-27 0-43-2t-33-8l-93-31 22-78 81 27q17 5 40 8t68 4q0-11-6.5-21T578-354l-234-86h-64v220ZM40-80v-440h304q7 0 14 1.5t13 3.5l235 87q33 12 53.5 42t20.5 66h80q50 0 85 33t35 87v40L560-60l-280-78v58H40Zm80-80h80v-280h-80v280Zm520-546Z" />
+                </svg>
+
+                <!-- <span class="material-symbols-outlined" data-icon="volunteer_activism"
+                    style="font-variation-settings: 'FILL' 1;">volunteer_activism</span> -->
+                <span class="text-[10px] font-label-md">Projets</span>
+            </a>
+            <a href="dons.html" class="flex flex-col items-center text-on-surface-variant">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current" data-icon="favorite">
+                    <path
+                        d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z" />
+                </svg>
+
+                <span class="text-[10px] font-label-md">Dons</span>
+            </a>
+            <a href="/apropos.html" class="flex flex-col items-center text-on-surface-variant">
+
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current" data-icon="info">
+                    <path
+                        d="M440-280h80v-240h-80v240Zm68.5-331.5Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z" />
+                </svg>
+
+                <span class="text-[10px] font-label-md">Contact</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        let currentMode = 'once';
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const tabOnce = document.getElementById('tab-once');
+            const tabMonthly = document.getElementById('tab-monthly');
+            const ctaText = document.getElementById('cta-text');
+
+            if (mode === 'once') {
+                tabOnce.classList.add('tab-active');
+                tabOnce.classList.remove('text-on-surface-variant');
+                tabMonthly.classList.remove('tab-active');
+                tabMonthly.classList.add('text-on-surface-variant');
+                updateCTA();
+            } else {
+                tabMonthly.classList.add('tab-active');
+                tabMonthly.classList.remove('text-on-surface-variant');
+                tabOnce.classList.remove('tab-active');
+                tabOnce.classList.add('text-on-surface-variant');
+                updateCTA();
+            }
+        }
+
+        function updateCTA() {
+            const selectedRadio = document.querySelector('input[name="amount"]:checked');
+            const ctaText = document.getElementById('cta-text');
+            const modeSuffix = currentMode === 'monthly' ? ' / mois' : '';
+
+            if (selectedRadio.value === 'custom') {
+                ctaText.innerText = `Finaliser mon don${modeSuffix}`;
+            } else {
+                const formattedAmount = parseInt(selectedRadio.value).toLocaleString('fr-FR');
+                ctaText.innerText = `Faire un Don de ${formattedAmount} FCFA${modeSuffix}`;
+            }
+        }
+
+        // Listen for amount changes
+        document.querySelectorAll('input[name="amount"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const customWrapper = document.getElementById('custom-amount-wrapper');
+                if (e.target.value === 'custom') {
+                    customWrapper.classList.remove('hidden');
+                } else {
+                    customWrapper.classList.add('hidden');
+                }
+                updateCTA();
+            });
+        });
+
+        // Simple form animation on submit
+        document.getElementById('donation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Traitement en cours...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Merci pour votre générosité !';
+                btn.classList.replace('bg-secondary', 'bg-green-600');
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>

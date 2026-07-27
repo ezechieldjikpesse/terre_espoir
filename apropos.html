@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>À Propos & Contact | Terre d'Espoir</title>
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "primary": "#9f402d",
+                        "surface-container": "#f5ece7",
+                        "inverse-on-surface": "#f8efea",
+                        "on-surface-variant": "#56423e",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-primary-fixed-variant": "#802918",
+                        "on-tertiary-container": "#2d2b29",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ffb4a5",
+                        "background": "#fff8f5",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#5a0d02",
+                        "outline-variant": "#ddc0ba",
+                        "surface-container-low": "#fbf2ed",
+                        "secondary-fixed-dim": "#78dc77",
+                        "secondary-container": "#91f78e",
+                        "primary-container": "#e2725b",
+                        "surface": "#fff8f5",
+                        "outline": "#89726d",
+                        "tertiary-fixed": "#e6e2de",
+                        "surface-container-high": "#efe6e2",
+                        "surface-dim": "#e1d8d4",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#3e0500",
+                        "on-secondary-container": "#00731e",
+                        "on-tertiary-fixed-variant": "#484644",
+                        "tertiary-container": "#95928f",
+                        "secondary": "#006e1c",
+                        "surface-bright": "#fff8f5",
+                        "surface-tint": "#9f402d",
+                        "inverse-primary": "#ffb4a5",
+                        "secondary-fixed": "#94f990",
+                        "surface-container-highest": "#e9e1dc",
+                        "inverse-surface": "#34302c",
+                        "surface-variant": "#e9e1dc",
+                        "tertiary": "#605e5b",
+                        "on-background": "#1e1b18",
+                        "primary-fixed": "#ffdad3",
+                        "tertiary-fixed-dim": "#cac6c2",
+                        "on-secondary-fixed": "#002204",
+                        "on-tertiary-fixed": "#1d1b19",
+                        "on-surface": "#1e1b18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-desktop": "40px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Montserrat"],
+                        "label-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-md": ["Montserrat"],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "body-md": ["\"Source Serif 4\""],
+                        "display-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(159, 64, 45, 0.05), rgba(255, 248, 245, 1));
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(221, 192, 186, 0.3);
+        }
+
+        .soft-glow {
+            box-shadow: 0 16px 40px -12px rgba(159, 64, 45, 0.1);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+
+    <header class="sticky top-0 w-full z-50 shadow-sm bg-background/95 backdrop-blur-md">
+        <div
+            class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit max-w-container-max mx-auto transition-all duration-300 ease-in-out mx-auto h-14 md:h-20">
+            <a href="./index.html" class="flex items-center gap-4">
+
+                <h1 class="font-headline-md text-headline-md font-bold text-primary">Terre d'Espoir</h1>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="index.html">Accueil</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="apropos.html">Nos Projects</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="dons.html">Faire un don & Parrainage</a>
+                <a class="font-label-lg text-label-lg text-primary font-bold border-b-2 border-primary" href="#">A
+                    propos & Contact</a>
+            </nav>
+            <button
+                class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-lg text-label-lg hover:brightness-110 transition-all soft-glow">
+                Faire un don
+            </button>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-gradient pt-24 pb-16 px-margin-mobile md:px-margin-desktop text-center">
+            <div class="max-w-4xl mx-auto">
+                <span class="text-primary font-label-lg text-label-lg tracking-widest uppercase mb-4 block">Notre
+                    Mission</span>
+                <h2 class="font-display-lg text-display-lg text-on-surface mb-6">Bâtir un avenir, un enfant à la fois.
+                </h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Fondée sur les valeurs de solidarité et de dignité, Terre d'Espoir œuvre au Bénin pour offrir
+                    éducation, santé et protection aux enfants les plus vulnérables.
+                </p>
+            </div>
+        </section>
+        <!-- Story Section: Asymmetric Layout -->
+        <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+                <div class="md:col-span-7 relative group">
+                    <div class="rounded-xl overflow-hidden soft-glow">
+                        <img class="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="A heart-warming, authentic photograph of a young Beninese child smiling brightly in the golden light of a late afternoon. The child is holding a wooden school slate, standing in front of a rustic but clean school building made of clay bricks. The atmosphere is filled with radical warmth and hope, using a soft color palette dominated by terracotta and earth tones to evoke a sense of grounded progress and human connection."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXCetLd1nzZUuhfMymxSiePwrqJJuZLZ7r1OqXO5f8KqhFFUobV0ReNBtZLp5JhMwFF_c9uqqeQzD5ZVIs4ld-pFQJs1eZHJnVj-fihV_Ucbq_MuJIQpv43ZupodKk5JlIDgnPHOwr78QG2CmfAOj_gHVkfoo2crdH4Mlh9-7YKlCTFPln1yJCt4qT68clxJ-PWQxvGqOZ-QdH5vVxuUWh33ZQcFxXS6weOdcvwMibf5L-rXpLfwtM12hkkilhDeDsyXM2pbWMukgV" />
+                    </div>
+                    <div
+                        class="absolute -bottom-6 -right-6 hidden md:block w-48 h-48 rounded-xl overflow-hidden border-4 border-background soft-glow">
+                        <img class="w-full h-full object-cover"
+                            data-alt="Close up of two hands, one adult and one child, intertwined in a supportive gesture. The lighting is natural and warm, suggesting a safe harbor environment. The background is softly blurred, focusing on the texture of the skin and the symbolic strength of the bond. The visual style is modern humanist, clean and emotionally resonant."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuClFO5BUbwzq9p2yathqzP_zghDet47wnevX3fiwutFST27qi3vXJ1uB7T4pW0GUslsSG3icipspJ0ci4KpCOzqa3cU6BzYwyUfoI5QdpYrcTwRSfkABlfh2hgxb8s2PbqTNI_Q56rdCJyRtXbZpKEN-5G7C_36x-AR5O1XwqirHYAKxSlJbeEQHI0XRjqUp08YNrc_D-oK-yqJHYRr2nzSY771j28IwA50bIx83TUmOYlAlRlWrfJUd3-xjdkSTm5HJW_O7b4PiiAc" />
+                    </div>
+                </div>
+                <div class="md:col-span-5 flex flex-col gap-6">
+                    <h3 class="font-headline-lg text-headline-lg text-primary">L'histoire d'un engagement</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Tout a commencé par un constat simple : le potentiel immense de la jeunesse béninoise freiné par
+                        le manque d'infrastructures de base. En 2015, un groupe de volontaires locaux et internationaux
+                        s'est uni pour créer Terre d'Espoir.
+                    </p>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Depuis, nous avons construit 3 écoles, parrainé plus de 500 enfants et mis en place un programme
+                        de santé communautaire qui touche aujourd'hui des milliers de familles à travers le pays.
+                    </p>
+                    <div class="flex gap-4 mt-4">
+                        <div class="flex flex-col">
+                            <span class="text-secondary font-bold text-headline-md">10+</span>
+                            <span class="text-label-md font-label-md text-on-surface-variant">Ans d'impact</span>
+                        </div>
+                        <div class="w-px h-12 bg-outline-variant"></div>
+                        <div class="flex flex-col">
+                            <span class="text-secondary font-bold text-headline-md">500+</span>
+                            <span class="text-label-md font-label-md text-on-surface-variant">Enfants aidés</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Team Section: Bento Grid -->
+        <section class="py-20 bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+            <div class="max-w-container-max mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                    <div>
+                        <h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Notre Équipe</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant max-w-md">Une alliance
+                            franco-béninoise dévouée à la cause de l'enfance.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Member 1 -->
+                    <div class="bg-surface rounded-xl p-4 soft-glow flex flex-col gap-4">
+                        <img class="w-full aspect-square object-cover rounded-lg"
+                            data-alt="A professional portrait of a Beninese woman in her 40s, the NGO director. She is wearing a colorful traditional wrap with modern accents, standing in a brightly lit office with books and African art in the background. She has a confident and welcoming expression. The photo uses high-resolution natural lighting and a warm, terracotta-tinted filter for brand consistency."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQAXPGLLosHDCUSwu4HflqDWtXU1uZ0MZZXRymVpM5bC7bzC14OxWdo5FGfvR3aUi-17HdsipPbxt7voUx6GrpoyU19YKUvFDCxK3LZNk_kkB_bfvfDb7LYjIfwTKQvbh6yb4xVPVjUaM_pEhuYP5v-YsNW2GGEzkhKT2UdDvshdcMYaSUEA_Oy3WmzJViQGMFJoX676bPRWt_3D-K-L2AWWk4uYuFRQxkgPiDPaJ_DmDTbqvJ8S0dwQTIqwe-7v-hfhOtPG2WZdEr" />
+                        <div>
+                            <h4 class="font-headline-md text-[18px] text-on-surface">Afiwa Mensah</h4>
+                            <p class="text-primary font-label-md text-label-md">Directrice Fondatrice</p>
+                        </div>
+                    </div>
+                    <!-- Member 2 -->
+                    <div class="bg-surface rounded-xl p-4 soft-glow flex flex-col gap-4">
+                        <img class="w-full aspect-square object-cover rounded-lg"
+                            data-alt="A professional portrait of a European male volunteer in his 30s, working on a laptop in a bright outdoor setting in Benin. He is dressed in casual, professional attire. The background shows blurred greenery and a hint of a local school building. The mood is collaborative and optimistic, with soft, diffused shadows and a modern humanist aesthetic."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBktiQaViQG_xjsk3gWl4gmE8yPU2q9u1QAexYUkswHaEesTL31neC9wonwBStp_71eRpRUB6nRUNrgNyrtlf6ytQ7GBLi7qX-BxVyrZ8J7fdSQ8bjbUSSfp8S9c7NV1FWBYwjuu_y7SEE2qKnADL-I29eFBIqs-nc-INuclgwb-8y6KmUSA3HOSO3y0RJRy9C_9cdL1w1xKczRu-z4YLkd99AjgCMS3ikYfCo60uNv6C-KOEauokEPCdgCmlryJT5Y1X7av0_CI6mH" />
+                        <div>
+                            <h4 class="font-headline-md text-[18px] text-on-surface">Jean-Luc Morel</h4>
+                            <p class="text-primary font-label-md text-label-md">Coordinateur Projets</p>
+                        </div>
+                    </div>
+                    <!-- Member 3 -->
+                    <div class="bg-surface rounded-xl p-4 soft-glow flex flex-col gap-4">
+                        <img class="w-full aspect-square object-cover rounded-lg"
+                            data-alt="A portrait of a young Beninese educator, smiling warmly at the camera. She is in a classroom environment with colorful educational posters on the walls. The lighting is vibrant and natural. The image style is authentic and grounded, emphasizing the professional yet approachable nature of the NGO staff."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt-c0a4O4jCQx1u-9b69dMUt6dJJ53Jl6_JwW5o7IUd0HFLaJ0fbtmgGXvGWX3846c5T8BNYH7H1m2fB-AcTkLyi8y_98rHz41NIxhaiuucybHlRHo0LPqKukIh9i0XY08tIpYbr2X0Z9LmAw9BUYibhtVjxfnQHa3heE1UT3rZzji70iiMO_j2QNQVAyS_PNhKQTM3QLAJGYsiRMtrqjK4wGWRw72FIQLHgKCx5n_qKESgWU2BaycDIQYZdknJsTlL_UbSbRA623I" />
+                        <div>
+                            <h4 class="font-headline-md text-[18px] text-on-surface">Koffi Agbossou</h4>
+                            <p class="text-primary font-label-md text-label-md">Responsable Éducation</p>
+                        </div>
+                    </div>
+                    <!-- Member 4 -->
+                    <div class="bg-surface rounded-xl p-4 soft-glow flex flex-col gap-4">
+                        <img class="w-full aspect-square object-cover rounded-lg"
+                            data-alt="A female international volunteer with a medical background, wearing a stethoscope around her neck, standing in a community clinic. She is engaged in a friendly conversation with a local mother. The lighting is soft and high-key, creating an uplifting and safe atmosphere. The color palette follows the NGO's terracotta and linen white tones."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC540gOJRywkaBjxg08GpPO1g2enafDFhaOz7o2phSgVYpl8dt01QRN89tZfvIM7Ik-KW7fyItI2ZJIgXyXozCPcahnKUGaqK580KABtw7MDVoJml0vyeLd_OECCbQHCSgfg28p2TsURlaZKQsqOpBEXA9YEQterJIlFCXTvLmLaZiJoUSK1PEhUAysT5h8Rq4CF6hxI7rHMgeLNEDf0QH880-20tJHmMqmRJR1gW_MfDj-4whDEpwRA6I3fhUFu9jPFlUgo_n9E8ZY" />
+                        <div>
+                            <h4 class="font-headline-md text-[18px] text-on-surface">Dr. Sarah Vasseur</h4>
+                            <p class="text-primary font-label-md text-label-md">Volontaire Santé</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Transparency Section -->
+        <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="glass-card p-8 md:p-12 rounded-3xl flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1">
+                    <h3 class="font-headline-lg text-headline-lg text-on-surface mb-6">Transparence Financière</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        Chaque euro investi dans Terre d'Espoir est tracé. Nous publions annuellement nos rapports
+                        financiers pour garantir à nos donateurs une visibilité totale sur l'utilisation de leurs fonds.
+                    </p>
+                    <div class="space-y-4">
+                        <a class="flex items-center justify-between p-4 bg-background border border-outline-variant rounded-xl hover:bg-primary-container/10 transition-colors group"
+                            href="#">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-primary"
+                                    data-icon="picture_as_pdf">picture_as_pdf</span>
+                                <span class="font-label-lg text-label-lg">Rapport Annuel 2023</span>
+                            </div>
+                            <span class="material-symbols-outlined text-outline group-hover:text-primary"
+                                data-icon="download">download</span>
+                        </a>
+                        <a class="flex items-center justify-between p-4 bg-background border border-outline-variant rounded-xl hover:bg-primary-container/10 transition-colors group"
+                            href="#">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-primary"
+                                    data-icon="picture_as_pdf">picture_as_pdf</span>
+                                <span class="font-label-lg text-label-lg">Audit Financier Indépendant</span>
+                            </div>
+                            <span class="material-symbols-outlined text-outline group-hover:text-primary"
+                                data-icon="download">download</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="flex-1 w-full max-w-md">
+                    <div class="bg-surface-container rounded-2xl p-8 flex flex-col gap-6">
+                        <h4 class="font-label-lg text-label-lg text-primary uppercase tracking-widest">Répartition des
+                            dons</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-label-md text-label-md">Programmes Terrain</span>
+                                    <span class="font-label-md text-label-md font-bold">85%</span>
+                                </div>
+                                <div class="h-3 bg-secondary-container/30 rounded-full overflow-hidden">
+                                    <div class="h-full bg-secondary w-[85%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-label-md text-label-md">Frais de Fonctionnement</span>
+                                    <span class="font-label-md text-label-md font-bold">10%</span>
+                                </div>
+                                <div class="h-3 bg-primary-container/30 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary w-[10%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-label-md text-label-md">Levée de fonds</span>
+                                    <span class="font-label-md text-label-md font-bold">5%</span>
+                                </div>
+                                <div class="h-3 bg-tertiary-container/30 rounded-full overflow-hidden">
+                                    <div class="h-full bg-tertiary w-[5%] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact & Map Section -->
+        <section class="py-20 bg-inverse-surface text-inverse-on-surface">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <!-- Form side -->
+                    <div>
+                        <h3 class="font-headline-lg text-headline-lg mb-4">Contactez-nous</h3>
+                        <p class="font-body-md text-body-md text-inverse-on-surface/80 mb-8">
+                            Une question sur nos projets ou envie de devenir partenaire ? Notre équipe vous répondra
+                            dans les plus brefs délais.
+                        </p>
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-2">
+                                    <label class="font-label-lg text-label-lg text-inverse-on-surface/90">Nom
+                                        Complet</label>
+                                    <input
+                                        class="bg-surface-dim/10 border border-outline/30 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-all placeholder:text-inverse-on-surface/40"
+                                        placeholder="Ex: Jean Dupont" type="text" />
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <label class="font-label-lg text-label-lg text-inverse-on-surface/90">Email</label>
+                                    <input
+                                        class="bg-surface-dim/10 border border-outline/30 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-all placeholder:text-inverse-on-surface/40"
+                                        placeholder="contact@example.com" type="email" />
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="font-label-lg text-label-lg text-inverse-on-surface/90">Message</label>
+                                <textarea
+                                    class="bg-surface-dim/10 border border-outline/30 rounded-lg px-4 py-3 focus:border-secondary outline-none transition-all placeholder:text-inverse-on-surface/40"
+                                    placeholder="Votre message..." rows="4"></textarea>
+                            </div>
+                            <button
+                                class="w-full bg-secondary text-on-secondary font-label-lg text-label-lg py-4 rounded-xl hover:brightness-110 transition-all shadow-lg">Envoyer
+                                le message</button>
+                        </form>
+                        <div class="mt-8 pt-8 border-t border-outline/20">
+                            <p class="font-label-lg text-label-lg mb-4">Besoin d'une réponse rapide ?</p>
+                            <a class="inline-flex items-center gap-3 bg-[#25D366] text-white px-6 py-3 rounded-full font-bold hover:scale-105 transition-transform"
+                                href="https://wa.me/22900000000">
+                                <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                                WhatsApp Direct
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Map side -->
+                    <div class="flex flex-col gap-8">
+                        <div
+                            class="bg-surface-dim/5 rounded-2xl overflow-hidden h-full min-h-[400px] border border-outline/20 relative group">
+                            <!-- Injected Map Component -->
+                            <div
+                                class="absolute inset-0 w-full h-full grayscale hover:grayscale-0 transition-all duration-700">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="A stylized, clean map centered on Cotonou, Benin, showing the urban layout with subtle highlights on key landmarks. The map design is minimalist and uses the NGO's color palette (terracotta, green, and linen whites) for labels and icons. It emphasizes the accessible and grounded location of the headquarters near the coast."
+                                    data-location="Cotonou, Benin"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQQWv_gtBmubMqRn1JrNdlEHtWFROdW-XKH6kv8WcgTSOC8aezBLAe9c3UapBl9r7Hp9aNfU9zNStG7JieNpush-LbNcETE1QkzaDP6j94U6wv767qslVcw8-CWfNs4zpJutngQSP3qiHkfgIfnno7HIUuo9KqTDP7uWjUtoGj7F2zMiryVGCVExY_UgKvojimxuqIZpWuC0QkphsMtqm2JifieSrdi6OQr1aiJQbc4wzJr1GtNFv4g0as8CFZM9xeBVlzfhHcTB7k" />
+                            </div>
+                            <div
+                                class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-6 rounded-xl shadow-xl border border-primary/10">
+                                <h4 class="font-headline-md text-[18px] text-primary mb-2">Siège Social - Cotonou</h4>
+                                <p class="text-on-surface-variant text-body-md flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[20px]"
+                                        data-icon="location_on">location_on</span>
+                                    Quartier Fidjrossé, Rue 1250, Cotonou, Bénin
+                                </p>
+                                <p class="text-on-surface-variant text-body-md flex items-center gap-2 mt-1">
+                                    <span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+                                    contact@terredespoir-ong.org
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-inverse-surface dark:bg-surface-dim pt-4 pb-3">
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+            <div class="space-y-6">
+                <span class="font-headline-md text-headline-md text-primary-fixed block font-bold">Terre d'Espoir</span>
+                <p class="font-body-md text-body-md text-inverse-on-surface/80 leading-relaxed">
+                    Organisation non-gouvernementale dédiée à la protection et l'éducation des enfants orphelins et
+                    vulnérables au Bénin depuis 2009.
+                </p>
+
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-label-lg text-label-lg uppercase tracking-widest text-secondary-fixed">Liens Utiles</h4>
+                <ul class="space-y-3 font-body-md text-body-md">
+                    <li><a class="text-inverse-on-surface/80 hover:text-secondary-fixed transition-all"
+                            href="index.html">Accueil
+                        </a></li>
+                    <li><a class="text-inverse-on-surface/80 hover:text-secondary-fixed transition-all"
+                            href="projet.html">Nos
+                            Projets</a></li>
+                    <li><a class="text-inverse-on-surface/80 hover:text-secondary-fixed transition-all"
+                            href="dons.html">Faire
+                            un don & Parrainage</a></li>
+                    <li><a class="text-inverse-on-surface/80 hover:text-secondary-fixed transition-all"
+                            href="apropos.html">
+                            A propos & Contact</a></li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-label-lg text-label-lg uppercase tracking-widest text-secondary-fixed">Contact</h4>
+                <div class="space-y-4 font-body-md text-body-md text-inverse-on-surface/80">
+                    <p class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                            class="fill-current text-primary-fixed">
+                            <path
+                                d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
+                        </svg>
+                        contact@terredespoir-bj.org
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                            class="fill-current text-primary-fixed">
+                            <path
+                                d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z" />
+                        </svg>
+
+                        BP 45, Quartier Fidjrossé, Cotonou, Bénin
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                            class="fill-current text-primary-fixed">
+                            <path
+                                d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z" />
+                        </svg>
+
+                        +229 21 00 00 00
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div
+            class="mt-2 pt-6 border-t border-white/10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+            <p class="font-body-md text-body-md text-inverse-on-surface/60 italic">
+                © 2024 Terre d'Espoir. Donner du pouvoir aux enfants du Bénin.
+            </p>
+        </div>
+    </footer>
+
+
+    <nav
+        class="md:hidden fixed bottom-0 left-0 w-full bg-background/95 backdrop-blur-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)] z-50">
+        <div class="flex justify-around items-center py-stack-sm px-margin-mobile">
+            <a href="index.html" class="flex flex-col items-center text-on-surface-variant">
+
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current" data-icon>
+                    <path
+                        d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z" />
+                </svg>
+
+                <span class="text-[10px] font-label-md">Accueil</span>
+            </a>
+            <a href="projet.html" class="flex flex-col items-center text-primary font-bold">
+
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current font-variation-settings: 'FILL' 1;" data-icon="volunteer_activism">
+                    <path
+                        d="M640-440 474-602q-31-30-52.5-66.5T400-748q0-55 38.5-93.5T532-880q32 0 60 13.5t48 36.5q20-23 48-36.5t60-13.5q55 0 93.5 38.5T880-748q0 43-21 79.5T807-602L640-440Zm0-112 109-107q19-19 35-40.5t16-48.5q0-22-15-37t-37-15q-14 0-26.5 5.5T700-778l-60 72-60-72q-9-11-21.5-16.5T532-800q-22 0-37 15t-15 37q0 27 16 48.5t35 40.5l109 107ZM280-220l278 76 238-74q-5-9-14.5-15.5T760-240H558q-27 0-43-2t-33-8l-93-31 22-78 81 27q17 5 40 8t68 4q0-11-6.5-21T578-354l-234-86h-64v220ZM40-80v-440h304q7 0 14 1.5t13 3.5l235 87q33 12 53.5 42t20.5 66h80q50 0 85 33t35 87v40L560-60l-280-78v58H40Zm80-80h80v-280h-80v280Zm520-546Z" />
+                </svg>
+
+                <!-- <span class="material-symbols-outlined" data-icon="volunteer_activism"
+                    style="font-variation-settings: 'FILL' 1;">volunteer_activism</span> -->
+                <span class="text-[10px] font-label-md">Projets</span>
+            </a>
+            <a href="dons.html" class="flex flex-col items-center text-on-surface-variant">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current" data-icon="favorite">
+                    <path
+                        d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z" />
+                </svg>
+
+                <span class="text-[10px] font-label-md">Dons</span>
+            </a>
+            <a href="/apropos.html" class="flex flex-col items-center text-on-surface-variant">
+
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-current" data-icon="info">
+                    <path
+                        d="M440-280h80v-240h-80v240Zm68.5-331.5Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z" />
+                </svg>
+
+                <span class="text-[10px] font-label-md">Contact</span>
+            </a>
+        </div>
+    </nav>
+
+
+
+    <script>
+
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card, .soft-glow').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(el);
+        });
+
+        // Form handling (Mock)
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Merci ! Votre message a été envoyé avec succès.');
+        });
+    </script>
+</body>
+
+</html>
